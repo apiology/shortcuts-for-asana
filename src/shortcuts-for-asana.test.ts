@@ -11,6 +11,7 @@ import {
   filterButtonClickHtml,
   filterButtonClickDismissingTaskHtml,
   removeAssigneeHtml,
+  oldProjectTabsHtml,
   openLinkHtmlCustomField,
   openLinkHtmlPlateSpinnerAction,
   projectTabsHtml,
@@ -92,6 +93,16 @@ test('ctrl+alt+number switches project view', () => {
   jest.spyOn(boardTab, 'click');
   shortcutsKeyDownBeforeOthers(new window.KeyboardEvent('keydown', { ctrlKey: true, altKey: true, key: '2' }));
   expect(boardTab.click).toHaveBeenCalledTimes(1);
+});
+
+test('ctrl+alt+number switches project view with older tab markup', () => {
+  document.body.innerHTML = oldProjectTabsHtml;
+  setPlatform(new TestPlatform());
+
+  const tab = htmlElementByClass('ObjectTabNavigationBarItemWithMenu-selectableTab', HTMLSpanElement);
+  jest.spyOn(tab, 'click');
+  shortcutsKeyDownBeforeOthers(new window.KeyboardEvent('keydown', { ctrlKey: true, altKey: true, key: '1' }));
+  expect(tab.click).toHaveBeenCalledTimes(1);
 });
 
 test('setting task time dismisses task time', () => {
