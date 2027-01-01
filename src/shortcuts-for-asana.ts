@@ -204,12 +204,12 @@ const activateTarget = (num: number, { metaKey }: { metaKey: boolean }) => {
 };
 
 const activateProjectTab = (num: number) => {
-  const oldSelector = '.ProjectPageHeader-navigationBar .SortableList-sortableItemContainer .ObjectTabNavigationBarItemWithMenuNewUi-selectableTab';
-  const selector = '.ProjectPageHeader-navigationBar .SortableList-sortableItemContainer  .ObjectTabNavigationBarItemWithMenu-selectableTab';
+  const oldSelector = '.ProjectPageHeader-navigationBar .SortableList-sortableItemContainer  .ObjectTabNavigationBarItemWithMenu-selectableTab';
+  const selector = '.ProjectPageHeader-navigationBar .SortableList-sortableItemContainer .ObjectTabNavigationBarItemWithMenu-linkAndMenuContainer';
 
-  let tabLinks = htmlElementsBySelector(selector, HTMLSpanElement);
+  let tabLinks: HTMLElement[] = htmlElementsBySelector(selector, HTMLDivElement);
   if (tabLinks.length === 0) {
-    tabLinks = htmlElementsBySelector(oldSelector, HTMLAnchorElement);
+    tabLinks = htmlElementsBySelector(oldSelector, HTMLSpanElement);
   }
   if (tabLinks.length >= num) {
     const linkFound = tabLinks[num - 1];

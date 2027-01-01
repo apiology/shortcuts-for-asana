@@ -13,6 +13,7 @@ import {
   removeAssigneeHtml,
   openLinkHtmlCustomField,
   openLinkHtmlPlateSpinnerAction,
+  projectTabsHtml,
   settingTaskTimeHtml,
   settingTaskTimeNoExistingTimeHtml,
 } from './__fixtures__/shortcuts-for-asana-fixtures.js';
@@ -81,6 +82,16 @@ test('openLinkPlateSpinnerAction', () => {
   jest.spyOn(button, 'click').mockImplementation();
   shortcutsKeyDownBeforeOthers(new window.KeyboardEvent('keydown', { ctrlKey: true, metaKey: true, key: '1' }));
   expect(button.click).toHaveBeenCalledWith();
+});
+
+test('ctrl+alt+number switches project view', () => {
+  document.body.innerHTML = projectTabsHtml;
+  setPlatform(new TestPlatform());
+
+  const boardTab = htmlElementBySelector('.SortableList-sortableItemContainer [role="tab"][aria-selected="false"]', HTMLDivElement);
+  jest.spyOn(boardTab, 'click');
+  shortcutsKeyDownBeforeOthers(new window.KeyboardEvent('keydown', { ctrlKey: true, altKey: true, key: '2' }));
+  expect(boardTab.click).toHaveBeenCalledTimes(1);
 });
 
 test('setting task time dismisses task time', () => {
