@@ -9,13 +9,16 @@ import { setPlatform } from './platform.js';
 import { TestPlatform } from './__mocks__/test-platform.js';
 import {
   blockedTaskDialogHtml,
+  emptySearchHtml,
   filterButtonClickHtml,
   filterButtonClickDismissingTaskHtml,
   removeAssigneeHtml,
   oldProjectTabsHtml,
   openLinkHtmlCustomField,
   openLinkHtmlPlateSpinnerAction,
+  projectFilterBarHtml,
   projectTabsHtml,
+  searchFilterBarHtml,
   settingTaskTimeHtml,
   settingTaskTimeNoExistingTimeHtml,
 } from './__fixtures__/shortcuts-for-asana-fixtures.js';
@@ -35,6 +38,23 @@ test('filterButtonClick', () => {
   jest.spyOn(filterButton, 'click');
   shortcutsKeyDownBeforeOthers(new window.KeyboardEvent('keydown', { ctrlKey: true, key: 'r' }));
   expect(filterButton.click).toHaveBeenCalled();
+});
+
+test.each([
+  ['search results', searchFilterBarHtml],
+  ['empty search results', emptySearchHtml],
+  ['a project', projectFilterBarHtml],
+])('ctrl+r opens the filters on %s', (_page, html) => {
+  document.body.innerHTML = html;
+  setPlatform(new TestPlatform());
+
+  const filterButton = htmlElementBySelector('#filters', HTMLDivElement);
+  const otherButton = htmlElementBySelector('#other', HTMLDivElement);
+  jest.spyOn(filterButton, 'click');
+  jest.spyOn(otherButton, 'click');
+  shortcutsKeyDownBeforeOthers(new window.KeyboardEvent('keydown', { ctrlKey: true, key: 'r' }));
+  expect(filterButton.click).toHaveBeenCalledTimes(1);
+  expect(otherButton.click).not.toHaveBeenCalled();
 });
 
 test('filterButtonClickDismissingTask', () => {
