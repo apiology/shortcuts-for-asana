@@ -141,6 +141,16 @@ test('cmd+enter marks a blocked task complete from its warning dialog', () => {
   expect(event.stopPropagation).toHaveBeenCalled();
 });
 
+test('ctrl+number opens a blocking task from the blocked task dialog', () => {
+  document.body.innerHTML = blockedTaskDialogHtml;
+  setPlatform(new TestPlatform());
+
+  const blockingTask = htmlElementBySelector('[role="dialog"] a', HTMLAnchorElement);
+  jest.spyOn(blockingTask, 'click');
+  shortcutsKeyDownBeforeOthers(new window.KeyboardEvent('keydown', { ctrlKey: true, key: '1' }));
+  expect(blockingTask.click).toHaveBeenCalledTimes(1);
+});
+
 test('setting task time dismisses task time', () => {
   document.body.innerHTML = settingTaskTimeHtml;
   setPlatform(new TestPlatform());
