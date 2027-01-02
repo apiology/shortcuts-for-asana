@@ -8,6 +8,7 @@ import { waitForElement, htmlElementByClass, htmlElementBySelector } from './chr
 import { setPlatform } from './platform.js';
 import { TestPlatform } from './__mocks__/test-platform.js';
 import {
+  blockedTaskDialogHtml,
   filterButtonClickHtml,
   filterButtonClickDismissingTaskHtml,
   removeAssigneeHtml,
@@ -103,6 +104,21 @@ test('ctrl+alt+number switches project view with older tab markup', () => {
   jest.spyOn(tab, 'click');
   shortcutsKeyDownBeforeOthers(new window.KeyboardEvent('keydown', { ctrlKey: true, altKey: true, key: '1' }));
   expect(tab.click).toHaveBeenCalledTimes(1);
+});
+
+test('cmd+enter marks a blocked task complete from its warning dialog', () => {
+  document.body.innerHTML = blockedTaskDialogHtml;
+  setPlatform(new TestPlatform());
+  // jsdom does not implement requestIdleCallback
+  window.requestIdleCallback = jest.fn();
+
+  const markComplete = htmlElementBySelector('[data-testid="PrimaryButton"]', HTMLDivElement);
+  jest.spyOn(markComplete, 'click');
+  const event = new window.KeyboardEvent('keydown', { metaKey: true, key: 'Enter' });
+  jest.spyOn(event, 'stopPropagation');
+  shortcutsKeyDownBeforeOthers(event);
+  expect(markComplete.click).toHaveBeenCalledTimes(1);
+  expect(event.stopPropagation).toHaveBeenCalled();
 });
 
 test('setting task time dismisses task time', () => {
