@@ -228,15 +228,30 @@ const dismissSearchTaskPane = () => {
   targetElement?.dispatchEvent(escapeEvent);
 };
 
+const FILTER_BUTTON_WAIT_MS = 2000;
+const FILTER_BUTTON_POLL_MS = 50;
+
+// 2027-01: search results, projects and My tasks
+const filterBarButtonSelector = '.FilterTrain-textButton:has(svg[data-testid="FilterMiniIcon"])';
+
+const clickFilterWhenShown = (waitMs: number) => {
+  if (clickOnElement(filterBarButtonSelector) || waitMs <= 0) {
+    return;
+  }
+
+  setTimeout(() => clickFilterWhenShown(waitMs - FILTER_BUTTON_POLL_MS), FILTER_BUTTON_POLL_MS);
+};
+
 const clickRefineSearchButton = () => {
+  const taskWasOpen = findElement('.TaskPane') != null;
   dismissSearchTaskPane();
 
   clickOnElement('.SearchGridPageToolbar-advancedSearchFiltersAppliedButton');
   clickOnElement('.SearchGridPageToolbar-advancedSearchButton');
   clickOnElement('.SubtleToggleButton:has(svg.FilterMiniIcon)');
   htmlElementsBySelector('.SearchGridPageFilterButton', HTMLElement).at(-1)?.click(); // 2025-08
-  // 2027-01: search results, projects and My tasks
-  clickOnElement('.FilterTrain-textButton:has(svg[data-testid="FilterMiniIcon"])');
+  // projects and My tasks show this button only once the open task closes
+  clickFilterWhenShown(taskWasOpen ? FILTER_BUTTON_WAIT_MS : 0);
   // 2027-01: a search with no results has an 'Adjust filters' button instead
   clickOnElement('.SearchPageAndTopbarGridRoot-emptyTabContent--container [data-testid="PrimaryButton"]');
 };

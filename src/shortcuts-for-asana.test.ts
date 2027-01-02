@@ -17,6 +17,7 @@ import {
   openLinkHtmlCustomField,
   openLinkHtmlPlateSpinnerAction,
   projectFilterBarHtml,
+  projectOpenTaskHtml,
   projectTabsHtml,
   searchFilterBarHtml,
   settingTaskTimeHtml,
@@ -55,6 +56,24 @@ test.each([
   shortcutsKeyDownBeforeOthers(new window.KeyboardEvent('keydown', { ctrlKey: true, key: 'r' }));
   expect(filterButton.click).toHaveBeenCalledTimes(1);
   expect(otherButton.click).not.toHaveBeenCalled();
+});
+
+test.each([
+  ['clicks a filter button shown as the open task closes', 200, 1],
+  ['ignores a filter button shown long after', 5000, 0],
+])('ctrl+r %s', (_name, shownAfterMs, clicks) => {
+  jest.useFakeTimers();
+  document.body.innerHTML = projectOpenTaskHtml;
+  setPlatform(new TestPlatform());
+  const onClick = jest.fn();
+
+  shortcutsKeyDownBeforeOthers(new window.KeyboardEvent('keydown', { ctrlKey: true, key: 'r' }));
+  jest.advanceTimersByTime(shownAfterMs);
+  document.body.innerHTML = projectFilterBarHtml;
+  htmlElementBySelector('#filters', HTMLDivElement).addEventListener('click', onClick);
+  jest.advanceTimersByTime(5000);
+  expect(onClick).toHaveBeenCalledTimes(clicks);
+  jest.useRealTimers();
 });
 
 test('filterButtonClickDismissingTask', () => {
