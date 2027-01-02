@@ -38,23 +38,12 @@ const clickOnElement = (selector: string): boolean => {
   return false;
 };
 
-const dependencyLinks = (): HTMLElement[] => {
-  const links: HTMLElement[] = [];
-  const bodyNodesClassName = 'CompleteTaskWithIncompletePrecedentTasksConfirmationModal-bodyNode';
+const dependencyLinkSelector = '.CompleteTaskWithIncompletePrecedentTasksConfirmationModal-primaryNavigationLink';
 
-  const bodyNodes = Array.from(document.getElementsByClassName(bodyNodesClassName));
-  for (const bodyNode of bodyNodes) {
-    const linkClassName = 'CompleteTaskWithIncompletePrecedentTasksConfirmationModal-primaryNavigationLink';
-    for (const element of Array.from(bodyNode.getElementsByClassName(linkClassName))) {
-      if (element instanceof HTMLElement) {
-        links.push(element);
-      } else {
-        throw new Error('Element is not an HTMLElement!');
-      }
-    }
-  }
-  return links;
-};
+const dependencyLinks = (): HTMLElement[] => htmlElementsBySelector(
+  dependencyLinkSelector,
+  HTMLElement
+);
 
 // if no dependency dialog, let's pick out links in task descriptions...
 //
@@ -134,7 +123,7 @@ const focusOnFirstTaskIfNotSubtask = () => {
 
 // The dialog itself has no stable class name, so find it by the
 // blocking-task link inside it.
-export const markDependentTaskCompleteSelector = '[role="dialog"]:has(.CompleteTaskWithIncompletePrecedentTasksConfirmationModal-primaryNavigationLink) [data-testid="PrimaryButton"]';
+export const markDependentTaskCompleteSelector = `[role="dialog"]:has(${dependencyLinkSelector}) [data-testid="PrimaryButton"]`;
 
 export const markTaskWithIncompleteDependentsDialogComplete = (e: KeyboardEvent): boolean => {
   logger.debug('trying to click on confirmation modal');
