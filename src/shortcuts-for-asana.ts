@@ -132,7 +132,9 @@ const focusOnFirstTaskIfNotSubtask = () => {
   }
 };
 
-export const markDependentTaskCompleteSelector = 'div.CompleteTaskWithIncompletePrecedentTasksConfirmationModal div.PrimaryButton';
+// The dialog itself has no stable class name, so find it by the
+// blocking-task link inside it.
+export const markDependentTaskCompleteSelector = '[role="dialog"]:has(.CompleteTaskWithIncompletePrecedentTasksConfirmationModal-primaryNavigationLink) [data-testid="PrimaryButton"]';
 
 export const markTaskWithIncompleteDependentsDialogComplete = (e: KeyboardEvent): boolean => {
   logger.debug('trying to click on confirmation modal');
