@@ -25,9 +25,9 @@ Shortcuts for Asana will return your focus to the first open task.
 
 You can move focus to the first open task manually with cmd-ctrl-i.
 
-## Search Results
+## Search Results and Projects
 
-ctrl-r will click the 'Refine search' button.
+ctrl-r will open the filters on search results, projects and My tasks.
 
 <img src="./docs/screenshot-5.png" alt="screenshot showing a search results screen" height="400"/>
 

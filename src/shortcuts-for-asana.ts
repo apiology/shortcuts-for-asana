@@ -246,6 +246,8 @@ const clickRefineSearchButton = () => {
   clickOnElement('.SearchGridPageToolbar-advancedSearchButton');
   clickOnElement('.SubtleToggleButton:has(svg.FilterMiniIcon)');
   htmlElementsBySelector('.SearchGridPageFilterButton', HTMLElement).at(-1)?.click(); // 2025-08
+  // 2027-01: search results, projects and My tasks
+  clickOnElement('.FilterTrain-textButton:has(svg[data-testid="FilterMiniIcon"])');
 };
 
 const clickConvertToSubtaskButton = async () => {
