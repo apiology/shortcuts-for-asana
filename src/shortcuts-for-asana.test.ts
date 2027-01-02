@@ -9,6 +9,7 @@ import { setPlatform } from './platform.js';
 import { TestPlatform } from './__mocks__/test-platform.js';
 import {
   blockedTaskDialogHtml,
+  emptySearchHtml,
   filterButtonClickHtml,
   filterButtonClickDismissingTaskHtml,
   removeAssigneeHtml,
@@ -41,6 +42,7 @@ test('filterButtonClick', () => {
 
 test.each([
   ['search results', searchFilterBarHtml],
+  ['empty search results', emptySearchHtml],
   ['a project', projectFilterBarHtml],
 ])('ctrl+r opens the filters on %s', (_page, html) => {
   document.body.innerHTML = html;
